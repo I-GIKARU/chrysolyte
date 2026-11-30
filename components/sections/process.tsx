@@ -2,7 +2,7 @@ import { Card } from "@/components/ui/card"
 import { GalleryStrip, type GalleryItem } from "@/components/gallery-strip"
 import { SectionHeading } from "@/components/section-heading"
 import { Reveal } from "@/components/reveal"
-import { IMAGES } from "@/lib"
+import type { SiteImage } from "@/lib/site-images"
 
 const STEPS = [
   {
@@ -27,22 +27,27 @@ const STEPS = [
   },
 ]
 
-const GALLERY: GalleryItem[] = [
+const GALLERY_META = [
   {
-    image: IMAGES.heroResidential,
-    alt: "Completed house with finished driveway and landscaping",
     title: "Completed result",
     body: "The finished outcome shows how architecture, surface finishing and external works combine into a stronger final identity.",
   },
   {
-    image: IMAGES.houseElevation,
-    alt: "House project nearing completion, before external works",
     title: "Site / near completion",
     body: "This image documents a late-stage condition before the landscaping and forecourt were fully resolved.",
   },
-]
+] as const
 
-export function Process() {
+export function Process({ gallery }: { gallery: SiteImage[] }) {
+  const galleryItems: GalleryItem[] = gallery.map((image, index) => ({
+    image: image.src,
+    alt: image.alt,
+    title: GALLERY_META[index]?.title ?? `Process detail ${index + 1}`,
+    body:
+      GALLERY_META[index]?.body ??
+      "A closer look at the work behind the finished result.",
+  }))
+
   return (
     <section id="process" className="py-section">
       <div className="site-container">
@@ -81,7 +86,7 @@ export function Process() {
           ))}
         </ol>
 
-        <GalleryStrip items={GALLERY} className="mt-4.5" />
+        <GalleryStrip items={galleryItems} className="mt-4.5" />
       </div>
     </section>
   )

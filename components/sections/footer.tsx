@@ -6,19 +6,18 @@ import {
   DISCIPLINES,
   FOOTER_TAGLINE,
   NAV_LINKS,
-  IMAGES,
   SOCIAL_LINKS,
 } from "@/lib"
 import Image from "next/image"
 
-export function Footer() {
+export function Footer({ logoUrl }: { logoUrl: string }) {
   return (
     <footer className="relative overflow-hidden border-t border-white/60 bg-linear-[135deg] from-white/8 to-white/3 px-5 pt-10 pb-5 md:px-7">
       <div className="flex flex-col gap-10 md:flex-row md:justify-between md:gap-0">
         <div>
           <Link href={"#home"}>
             <Image
-              src={IMAGES.logo}
+              src={logoUrl}
               alt="Chrysolyte logo"
               priority
               width={500}

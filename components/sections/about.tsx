@@ -1,9 +1,10 @@
 import Image from "next/image"
+import { GalleryStrip, type GalleryItem } from "@/components/gallery-strip"
 import { PanelCard } from "@/components/panel-card"
 import { SectionHeading } from "@/components/section-heading"
 import { Reveal } from "@/components/reveal"
 import { CardContent } from "@/components/ui/card"
-import { IMAGES } from "@/lib"
+import type { SiteImage } from "@/lib/site-images"
 
 const DISCIPLINES = [
   {
@@ -20,7 +21,23 @@ const DISCIPLINES = [
   },
 ]
 
-export function About() {
+export function About({
+  interior,
+  gallery,
+}: {
+  interior: SiteImage
+  gallery: SiteImage[]
+}) {
+  const galleryItems: GalleryItem[] = gallery.map((image, index) => ({
+    image: image.src,
+    alt: image.alt,
+    title: image.caption || `Studio detail ${index + 1}`,
+    body:
+      image.caption
+        ? ""
+        : "A closer look at the detail and finish work behind the studio.",
+  }))
+
   return (
     <section id="about" className="py-section">
       <div className="site-container">
@@ -69,8 +86,8 @@ export function About() {
           <Reveal delay={120}>
             <PanelCard className="relative h-full min-h-105">
               <Image
-                src={IMAGES.entryInterior}
-                alt="Refined entry interior detail"
+                src={interior.src}
+                alt={interior.alt}
                 fill
                 sizes="(max-width: 1080px) 100vw, 45vw"
                 className="object-cover"
@@ -94,6 +111,10 @@ export function About() {
             </PanelCard>
           </Reveal>
         </div>
+
+        {galleryItems.length > 0 && (
+          <GalleryStrip items={galleryItems} className="mt-6.5" />
+        )}
       </div>
     </section>
   )

@@ -4,12 +4,12 @@ import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
-import { BRAND, IMAGES, NAV_LINKS } from "@/lib"
+import { BRAND, NAV_LINKS } from "@/lib"
 import { useActiveSection } from "@/hooks/use-active-section"
 
 const SECTION_IDS = NAV_LINKS.map(({ href }) => href.slice(1))
 
-export function Navbar() {
+export function Navbar({ logoUrl }: { logoUrl: string }) {
   const [open, setOpen] = useState(false)
   const activeId = useActiveSection(SECTION_IDS)
 
@@ -26,7 +26,7 @@ export function Navbar() {
       >
         <Link href="#home" className="flex min-w-0 items-center gap-3.5">
           <Image
-            src={IMAGES.logo}
+            src={logoUrl}
             alt=""
             width={500}
             height={243}

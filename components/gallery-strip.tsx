@@ -23,7 +23,11 @@ export function GalleryStrip({ items, className }: GalleryStripProps) {
   return (
     <div className={cn("grid gap-4.5 lg:grid-cols-2", className)}>
       {items.map((item, i) => (
-        <Reveal key={item.title} delay={i * 90} className="h-full">
+        <Reveal
+          key={`${item.title}-${i}`}
+          delay={i * 90}
+          className="h-full"
+        >
           <Card className="h-full gap-0 overflow-hidden rounded-3xl border-white/10 bg-[#111] py-0 shadow-(--shadow-panel)">
             <div className="relative h-52 w-full md:h-64 lg:h-80">
               <Image

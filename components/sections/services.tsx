@@ -3,7 +3,7 @@ import { PanelCard } from "@/components/panel-card"
 import { SectionHeading } from "@/components/section-heading"
 import { GalleryStrip, type GalleryItem } from "@/components/gallery-strip"
 import { Reveal } from "@/components/reveal"
-import { IMAGES } from "@/lib"
+import type { SiteImage } from "@/lib/site-images"
 
 const CAPABILITIES = [
   {
@@ -32,22 +32,33 @@ const CAPABILITIES = [
   },
 ]
 
-const RENDERS: GalleryItem[] = [
+const RENDER_META = [
   {
-    image: IMAGES.villaRender,
-    alt: "Country villa concept render",
     title: "Concept render: Country Villa",
     body: "A modern multi-level residential concept with strong massing, neutral tones and a confident vertical signage element.",
   },
   {
-    image: IMAGES.entryInterior,
-    alt: "Warm modern entry interior detail",
     title: "Interior atmosphere",
     body: "Lighting, timber finishes and compact storage solutions shape a calm, high-end interior experience.",
   },
-]
+] as const
 
-export function Services() {
+export function Services({
+  flyer,
+  gallery,
+}: {
+  flyer: SiteImage
+  gallery: SiteImage[]
+}) {
+  const renders: GalleryItem[] = gallery.map((image, index) => ({
+    image: image.src,
+    alt: image.alt,
+    title: RENDER_META[index]?.title ?? `Selected work ${index + 1}`,
+    body:
+      RENDER_META[index]?.body ??
+      "A closer look at the design and delivery work behind the studio.",
+  }))
+
   return (
     <section id="services" className="py-section">
       <div className="site-container">
@@ -56,8 +67,8 @@ export function Services() {
             {/* Portrait flyer: cap its width on phones so it stays short. */}
             <PanelCard className="max-md:mx-auto max-md:max-w-64">
               <Image
-                src={IMAGES.flyerFloorPlan}
-                alt="CHRYSOLYTE architectural flyer showing a floor plan"
+                src={flyer.src}
+                alt={flyer.alt}
                 width={864}
                 height={1536}
                 sizes="(max-width: 760px) 256px, 38vw"
@@ -92,7 +103,7 @@ export function Services() {
           </div>
         </div>
 
-        <GalleryStrip items={RENDERS} className="mt-6.5" />
+        <GalleryStrip items={renders} className="mt-6.5" />
       </div>
     </section>
   )

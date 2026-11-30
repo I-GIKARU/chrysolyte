@@ -2,7 +2,7 @@ import Image from "next/image"
 import { Card } from "@/components/ui/card"
 import { SectionHeading } from "@/components/section-heading"
 import { Reveal } from "@/components/reveal"
-import { IMAGES } from "@/lib"
+import type { SiteImage } from "@/lib/site-images"
 import { cn } from "@/lib/utils"
 
 interface Stage {
@@ -13,45 +13,29 @@ interface Stage {
   body: string
 }
 
-/**
- * A single project followed chronologically: frame, room formation, fit-out,
- * completion. The first three render as a row of progress frames; the fourth
- * is the full-width payoff beneath them.
- *
- * To add a second case study later, lift this array into a `cases` prop —
- * the markup below already takes its shape from the data.
- */
-const STAGES: Stage[] = [
+const STAGE_META = [
   {
     number: "01",
-    image: IMAGES.underConstruction,
-    alt: "Multi-storey building under construction",
     label: "Structure",
     body: "Frame, slabs and enclosure taken up floor by floor.",
   },
   {
     number: "02",
-    image: IMAGES.interiorMasonry,
-    alt: "Interior masonry and room formation on site",
     label: "Room formation",
     body: "Internal masonry sets out how each space will be used.",
   },
   {
     number: "03",
-    image: IMAGES.kitchenInstall,
-    alt: "Kitchen installation in progress",
     label: "Fit-out",
     body: "Joinery, services and finishes installed on site.",
   },
-]
+] as const
 
-const COMPLETION: Stage = {
+const COMPLETION_META = {
   number: "04",
-  image: IMAGES.heroResidential,
-  alt: "Completed house front elevation",
   label: "Completion",
   body: "Elevation, driveway and landscape resolved as one result.",
-}
+} as const
 
 function StageBadge({ number }: { number: string }) {
   return (
@@ -64,7 +48,28 @@ function StageBadge({ number }: { number: string }) {
   )
 }
 
-export function Projects() {
+export function Projects({
+  structure,
+  roomFormation,
+  fitout,
+  completion,
+}: {
+  structure: SiteImage
+  roomFormation: SiteImage
+  fitout: SiteImage
+  completion: SiteImage
+}) {
+  const stages: Stage[] = [
+    { ...STAGE_META[0], image: structure.src, alt: structure.alt },
+    { ...STAGE_META[1], image: roomFormation.src, alt: roomFormation.alt },
+    { ...STAGE_META[2], image: fitout.src, alt: fitout.alt },
+  ]
+  const completionStage: Stage = {
+    ...COMPLETION_META,
+    image: completion.src,
+    alt: completion.alt,
+  }
+
   return (
     <section id="projects" className="py-section">
       <div className="site-container">
@@ -81,7 +86,7 @@ export function Projects() {
         />
 
         <ol className="grid gap-4.5 md:grid-cols-3">
-          {STAGES.map((stage, i) => (
+          {stages.map((stage, i) => (
             <li key={stage.number} className="h-full">
               <Reveal delay={i * 90} className="h-full">
                 <Card
@@ -130,8 +135,8 @@ export function Projects() {
                 )}
               >
                 <Image
-                  src={COMPLETION.image}
-                  alt={COMPLETION.alt}
+                  src={completionStage.image}
+                  alt={completionStage.alt}
                   fill
                   sizes="100vw"
                   className={cn(
@@ -145,11 +150,13 @@ export function Projects() {
                   className="absolute inset-0 bg-linear-[180deg] from-transparent from-45% to-[rgba(9,11,14,0.92)]"
                 />
                 <div className="absolute inset-x-5.5 bottom-6 z-2 max-w-136 lg:inset-x-8.5">
-                  <StageBadge number={COMPLETION.number} />
+                  <StageBadge number={completionStage.number} />
                   <h3 className="mt-3 mb-2 text-h2 font-bold">
-                    {COMPLETION.label}
+                    {completionStage.label}
                   </h3>
-                  <p className="text-base text-[#d6dde5]">{COMPLETION.body}</p>
+                  <p className="text-base text-[#d6dde5]">
+                    {completionStage.body}
+                  </p>
                 </div>
               </Card>
             </Reveal>

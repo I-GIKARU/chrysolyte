@@ -2,11 +2,11 @@ import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Reveal } from "@/components/reveal"
-import { IMAGES } from "@/lib"
+import type { SiteImage } from "@/lib/site-images"
 
 const TAGS = ["Architecture", "Interiors", "Construction", "Renovation"]
 
-export function Home() {
+export function Home({ hero }: { hero: SiteImage }) {
   return (
     <section
       id="home"
@@ -15,8 +15,8 @@ export function Home() {
       {/* Background image + scrims */}
       <div className="absolute inset-0 overflow-hidden">
         <Image
-          src={IMAGES.heroResidential}
-          alt="Completed CHRYSOLYTE residential project"
+          src={hero.src}
+          alt={hero.alt}
           fill
           priority
           sizes="100vw"
